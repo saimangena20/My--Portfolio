@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: auto;
+    background-color: #121f38;
+    overscroll-behavior-y: none;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    background-color: #121f38;
+  }
+
+  #root {
+    background-color: #121f38;
+  }
+
+  section {
+    scroll-margin-top: 90px;
+  }
+}
+
+@layer utilities {
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes gradient {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(34, 211, 238, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(34, 211, 238, 0.6);
+    }
+  }
+
+  @keyframes orbit-slow {
+    from {
+      transform: rotateZ(0deg) rotateX(68deg);
+    }
+    to {
+      transform: rotateZ(360deg) rotateX(68deg);
+    }
+  }
+
+  @keyframes orbit-reverse {
+    from {
+      transform: rotateZ(360deg) rotateX(68deg);
+    }
+    to {
+      transform: rotateZ(0deg) rotateX(68deg);
+    }
+  }
+
+  @keyframes float-y {
+    0%,
+    100% {
+      transform: translate(-50%, -50%) translateY(0px);
+    }
+    50% {
+      transform: translate(-50%, -50%) translateY(-10px);
+    }
+  }
+
+  @keyframes float-y-delayed {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+
+  @keyframes bg-drift-cyan {
+    0%,
+    100% {
+      transform: translate3d(-10%, -6%, 0) scale(1) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(8%, 4%, 0) scale(1.08) rotate(8deg);
+    }
+  }
+
+  @keyframes bg-drift-blue {
+    0%,
+    100% {
+      transform: translate3d(12%, 5%, 0) scale(1) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(-7%, -5%, 0) scale(1.06) rotate(-7deg);
+    }
+  }
+
+  @keyframes bg-drift-indigo {
+    0%,
+    100% {
+      transform: translate3d(0%, 10%, 0) scale(1) rotate(0deg);
+    }
+    50% {
+      transform: translate3d(-6%, -9%, 0) scale(1.07) rotate(6deg);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-gradient {
+    background-size: 200% 200%;
+    animation: gradient 3s ease infinite;
+  }
+
+  .delay-300 {
+    animation-delay: 300ms;
+  }
+
+  .delay-1000 {
+    animation-delay: 1000ms;
+  }
+
+  .animate-orbit-slow {
+    animation: orbit-slow 10s linear infinite;
+  }
+
+  .animate-orbit-reverse {
+    animation: orbit-reverse 12s linear infinite;
+  }
+
+  .animate-float-y {
+    animation: float-y 4.5s ease-in-out infinite;
+  }
+
+  .animate-float-y-delayed {
+    animation: float-y-delayed 4.5s ease-in-out infinite;
+    animation-delay: 600ms;
+  }
+
+  .app-background {
+    background:
+      radial-gradient(1200px 780px at 18% -8%, rgba(34, 211, 238, 0.14), transparent 72%),
+      radial-gradient(900px 700px at 88% 8%, rgba(99, 102, 241, 0.12), transparent 70%),
+      radial-gradient(900px 600px at 50% 105%, rgba(56, 189, 248, 0.14), transparent 72%),
+      linear-gradient(145deg, #111d33 0%, #162746 50%, #121f38 100%);
+    position: relative;
+    isolation: isolate;
+    transition: background 320ms ease;
+  }
+
+  .theme-normal.app-background {
+    background:
+      radial-gradient(1200px 780px at 18% -8%, rgba(56, 189, 248, 0.16), transparent 72%),
+      radial-gradient(900px 700px at 88% 8%, rgba(129, 140, 248, 0.14), transparent 70%),
+      radial-gradient(900px 600px at 50% 105%, rgba(14, 165, 233, 0.14), transparent 72%),
+      linear-gradient(145deg, #1a2b48 0%, #22395f 52%, #1b2f50 100%);
+  }
+
+  .bg-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+    background-size: 42px 42px;
+    -webkit-mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+    mask-image: radial-gradient(circle at center, black 35%, transparent 90%);
+  }
+
+  .bg-light-sweep {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, rgba(34, 211, 238, 0.05) 8%, transparent 44%, rgba(59, 130, 246, 0.05) 82%);
+    opacity: 0.72;
+    transition: opacity 300ms ease, background 300ms ease;
+  }
+
+  .theme-normal .bg-light-sweep {
+    background: linear-gradient(120deg, rgba(103, 232, 249, 0.09) 8%, transparent 44%, rgba(96, 165, 250, 0.09) 82%);
+    opacity: 0.9;
+  }
+
+  .bg-orb {
+    position: absolute;
+    width: min(36vw, 440px);
+    aspect-ratio: 1 / 1;
+    border-radius: 9999px;
+    filter: blur(18px);
+    opacity: 0.24;
+    transform-style: preserve-3d;
+    transition: opacity 300ms ease;
+  }
+
+  .theme-normal .bg-orb {
+    opacity: 0.28;
+  }
+
+  .bg-orb-cyan {
+    left: -12%;
+    top: 8%;
+    background: radial-gradient(circle at 35% 35%, rgba(34, 211, 238, 0.62), rgba(8, 47, 73, 0.01) 72%);
+    animation: bg-drift-cyan 20s ease-in-out infinite;
+  }
+
+  .bg-orb-blue {
+    right: -13%;
+    top: 42%;
+    background: radial-gradient(circle at 40% 40%, rgba(59, 130, 246, 0.6), rgba(30, 41, 59, 0.02) 74%);
+    animation: bg-drift-blue 24s ease-in-out infinite;
+  }
+
+  .bg-orb-indigo {
+    left: 28%;
+    bottom: -16%;
+    background: radial-gradient(circle at 45% 45%, rgba(99, 102, 241, 0.64), rgba(30, 27, 75, 0.02) 72%);
+    animation: bg-drift-indigo 28s ease-in-out infinite;
+  }
+
+  @media (max-width: 768px) {
+    .bg-orb {
+      width: min(54vw, 320px);
+      opacity: 0.2;
+      filter: blur(16px);
+    }
+
+    .bg-grid-overlay {
+      background-size: 34px 34px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bg-orb-cyan,
+    .bg-orb-blue,
+    .bg-orb-indigo {
+      animation: none;
+    }
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(to bottom, #06b6d4, #3b82f6);
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(to bottom, #22d3ee, #60a5fa);
+  }
+}
